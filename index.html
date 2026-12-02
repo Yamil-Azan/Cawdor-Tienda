@@ -860,7 +860,7 @@
     </div>
     <div class="trust-item">
       <span class="trust-icon">💳</span>
-      <div><strong id="trustGocuotasInstallments">3 cuotas sin interés</strong><span>Con débito, a través de GOcuotas</span></div>
+      <div><strong id="trustGocuotasInstallments">6 cuotas sin interés</strong><span>Con débito, a través de GOcuotas</span></div>
     </div>
     <div class="trust-item">
       <span class="trust-icon">🏦</span>
@@ -1168,7 +1168,7 @@ function wholesaleBadgeHtml(p, size, applied){
     ? `<span class="price-wholesale on">✓ Precio mayorista: ${money(value)} c/u</span>`
     : `<span class="price-wholesale">Mayorista ${money(value)} c/u · desde ${WHOLESALE_MIN_QTY} u.</span>`;
 }
-const GOCUOTAS_INSTALLMENTS = 3;
+const GOCUOTAS_INSTALLMENTS = 6;
 document.addEventListener('DOMContentLoaded', () => {
   const el = document.getElementById('trustGocuotasInstallments');
   if (el) el.textContent = `${GOCUOTAS_INSTALLMENTS} cuotas sin interés`;
