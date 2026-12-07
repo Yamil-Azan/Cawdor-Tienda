@@ -44,14 +44,14 @@
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
-  html{transition:background .2s ease;}
+  html{transition:none;}
   body{
     background:var(--bg);
     color:var(--text);
     font-family:'Inter',sans-serif;
     -webkit-font-smoothing:antialiased;
     line-height:1.5;
-    transition:background .2s ease, color .2s ease;
+    transition:color .2s ease;
   }
   h1,h2,h3,.display{
     font-family:'Fraunces',serif;
@@ -667,20 +667,27 @@
      tarjetas de vidrio esmerilado (glassmorphism), botones con
      degradado, todo muy redondeado y con brillo suave.
   ============================================================ */
-  html{
+  /* El degradado vive en una capa FIJA al viewport, no en <html>.
+     Asi no se recalcula ni cambia de color cuando cambia el alto de la
+     pagina (al filtrar, abrir modales o hacer click en cualquier lado). */
+  html{ background: #FAFBF7; }
+  html[data-theme="dark"]{ background: #12160F; }
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
     background: radial-gradient(circle at 15% 0%, #DFF3E8 0%, transparent 45%),
                 radial-gradient(circle at 85% 15%, #E4F5EE 0%, transparent 50%),
                 radial-gradient(circle at 50% 100%, #F2F7E4 0%, transparent 55%),
                 #FAFBF7;
   }
-  html[data-theme="dark"]{
+  html[data-theme="dark"] body::before{
     background: radial-gradient(circle at 15% 0%, #1C3327 0%, transparent 45%),
                 radial-gradient(circle at 85% 15%, #16302A 0%, transparent 50%),
                 radial-gradient(circle at 50% 100%, #202E17 0%, transparent 55%),
                 #12160F;
-  }
-  @media (min-width:900px){
-    html{ background-attachment: fixed; }
   }
   :root{
     --bg: transparent;
@@ -923,7 +930,14 @@
   if(!b) return;
   function toggle(){ b.classList.toggle('show', (window.pageYOffset||document.documentElement.scrollTop)>300); }
   window.addEventListener('scroll', toggle, {passive:true});
-  b.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  b.addEventListener('click', function(){
+    var prev = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    document.documentElement.style.scrollBehavior = prev;
+  });
   toggle();
 })();
 </script>
